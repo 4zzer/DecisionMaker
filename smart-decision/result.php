@@ -12,31 +12,7 @@ if (!$winner) {
     exit;
 }
 
-// Handle "Save Decision" POST
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_decision'])) {
-    try {
-        $stmt = $pdo->prepare("INSERT INTO decisions (user_id, title, choices, questions, answers, tiebreaker_method, result, created_at) 
-                               VALUES (:uid, :title, :choices, :questions, :answers, :tiebreaker, :result, NOW())");
-        $stmt->execute([
-            ':uid' => $_SESSION['user_id'],
-            ':title' => 'Decision: ' . implode(' vs ', $choices),
-            ':choices' => json_encode($choices),
-            ':questions' => json_encode($_SESSION['smart_decision']['questions'] ?? []),
-            ':answers' => json_encode($_SESSION['smart_decision']['answers'] ?? []),
-            ':tiebreaker' => $tiebreakerMethod,
-            ':result' => $winner
-        ]);
-        $_SESSION['decision_saved'] = true;
-    } catch (PDOException $e) {
-        $_SESSION['error_msg'] = 'Failed to save decision. Please try again.';
-    }
-    // Redirect to prevent re-submit
-    header('Location: smart-decision.php?stage=result');
-    exit;
-}
 
-$saved = isset($_SESSION['decision_saved']);
-if ($saved) unset($_SESSION['decision_saved']);
 ?>
 
 <div class="header-stage">
@@ -44,21 +20,7 @@ if ($saved) unset($_SESSION['decision_saved']);
     <span class="badge-stage">Recommendation</span>
 </div>
 
-<?php if ($saved): ?>
-<div style="
-    background: #dcfce7;
-    border: var(--border-thin);
-    padding: 14px 18px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 14px;
-    margin-bottom: 20px;
-    box-shadow: 4px 4px 0px #22c55e;
-    font-family: var(--font-display);
-">
-    ✅ Decision saved to your history!
-</div>
-<?php endif; ?>
+
 
 <!-- Winner Card -->
 <div class="card" style="border-top: 8px solid var(--color-smart); text-align: center; padding: 40px 30px;">
@@ -159,16 +121,7 @@ if ($saved) unset($_SESSION['decision_saved']);
     <a href="smart-decision.php?reset=1" class="btn btn-white" style="flex: 1; text-align: center; padding: 14px;">
         🔄 Start Over
     </a>
-    <?php if (!$saved): ?>
-    <form method="POST" style="flex: 1;">
-        <input type="hidden" name="save_decision" value="1">
-        <button type="submit" class="btn btn-smart" style="width: 100%; padding: 14px;">
-            💾 Save Decision
-        </button>
-    </form>
-    <?php else: ?>
     <a href="index.php" class="btn btn-smart" style="flex: 1; text-align: center; padding: 14px;">
         🏠 Back to Home
     </a>
-    <?php endif; ?>
 </div>

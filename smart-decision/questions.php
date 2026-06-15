@@ -61,13 +61,7 @@ $totalQuestions = count($questions);
 
         <!-- Answer Options -->
         <div style="display: flex; flex-direction: column; gap: 12px;">
-            <?php foreach ($question['options'] as $oIndex => $option): 
-                $sentiment = $option['sentiment'] ?? 'neutral';
-                $badgeColor = 'var(--color-gray)';
-                $badgeText = '#57534e';
-                if ($sentiment === 'positive') { $badgeColor = '#dcfce7'; $badgeText = '#166534'; }
-                elseif ($sentiment === 'negative') { $badgeColor = '#ffe4e6'; $badgeText = '#9f1239'; }
-            ?>
+            <?php foreach ($question['options'] as $oIndex => $option): ?>
             <label class="option-card" style="
                 display: flex;
                 align-items: center;
@@ -103,18 +97,6 @@ $totalQuestions = count($questions);
                         <?php echo htmlspecialchars($option['hint'] ?? ''); ?>
                     </div>
                 </div>
-                <span style="
-                    font-family: var(--font-display);
-                    font-weight: 800;
-                    font-size: 11px;
-                    padding: 4px 10px;
-                    border-radius: 6px;
-                    background: <?php echo $badgeColor; ?>;
-                    color: <?php echo $badgeText; ?>;
-                    border: 1px solid <?php echo $badgeText; ?>;
-                    text-transform: uppercase;
-                    flex-shrink: 0;
-                "><?php echo htmlspecialchars($sentiment); ?></span>
             </label>
             <?php endforeach; ?>
         </div>

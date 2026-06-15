@@ -1,4 +1,5 @@
 <?php
+ob_start();
 require_once 'includes/session.php';
 require_once 'connection/db.php';
 require_once 'includes/ai-api.php';
